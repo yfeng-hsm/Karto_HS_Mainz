@@ -1,5 +1,6 @@
 __pycache__/
 .ipynb_checkpoints/
+.venv/
 results/
 karto_lab_01/
 *.pyc

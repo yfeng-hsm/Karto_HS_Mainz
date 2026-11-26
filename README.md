@@ -10,7 +10,8 @@ Interaktive Webübungen mit offenen Bibliotheken. Ohne Anmeldung, Installation o
 | [01](01_visual_variables_color/) | Kartendesigns beurteilen und verbessern · Mainz | Fünf interaktive Fälle |
 | [02](02_map_generalization/) | Map Generalization / Kartengeneralisierung | Ordner vorbereitet |
 | [03](03_map_projection/) | Map Projection / Kartenprojektionen | Ordner vorbereitet |
-| [04](04_3d_geovisualization/) | 3D-Geovisualisierung | Ordner vorbereitet |
+| [04](04_visual_analytics/) | Räumliche Visual Analytics · Mainz | Colab-Übung mit verknüpften Ansichten |
+| [05](05_3d_geovisualization/) | 3D-Geovisualisierung | Ordner vorbereitet |
 
 ## Übung 01: fünf Fälle im Browser
 
