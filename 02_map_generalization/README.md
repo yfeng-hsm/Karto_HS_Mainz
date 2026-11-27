@@ -1,6 +1,6 @@
 # Übung 02 · Map Generalization
 
-**[Page 1 im Browser öffnen](https://yfeng-hsm.github.io/Karto_HS_Mainz/02_map_generalization/)**
+**[Map Generalization als HTML-Webseite öffnen](https://yfeng-hsm.github.io/Karto_HS_Mainz/02_map_generalization/index.html)**
 
 ## Page 1 · Generalisierungsoperatoren erkennen
 

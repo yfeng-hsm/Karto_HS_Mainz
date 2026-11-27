@@ -2,15 +2,16 @@
 
 Interaktive Übungen für Digitale Kartographie, Prof. Dr.-Ing. Yu Feng.
 
-**[Übung 01 im Browser öffnen](https://yfeng-hsm.github.io/Karto_HS_Mainz/01_visual_variables_color/)**
+**[Alle Übungen im Browser öffnen](https://yfeng-hsm.github.io/Karto_HS_Mainz/)**
+
 Interaktive Webübungen mit offenen Bibliotheken. Ohne Anmeldung, Installation oder kostenpflichtige Karten-API.
 
 | Übung | Thema | Stand |
 |---|---|---|
-| [01](01_visual_variables_color/) | Kartendesigns beurteilen und verbessern · Mainz | Fünf interaktive Fälle |
-| [02](02_map_generalization/) | Map Generalization / Kartengeneralisierung | Page 1: Operatoren erkennen |
-| [03](03_map_projection/) | Map Projection / Kartenprojektionen | Ordner vorbereitet |
-| [04](04_visual_analytics/) | Räumliche Visual Analytics · Mainz | Colab-Übung mit verknüpften Ansichten |
+| [01](https://yfeng-hsm.github.io/Karto_HS_Mainz/01_visual_variables_color/) | Kartendesigns beurteilen und verbessern · Mainz | Fünf interaktive Fälle |
+| [02](https://yfeng-hsm.github.io/Karto_HS_Mainz/02_map_generalization/index.html) | Map Generalization / Kartengeneralisierung | Interaktive Operatoren-Übung |
+| [03](https://yfeng-hsm.github.io/Karto_HS_Mainz/03_map_projection/index.html) | Map Projection / Kartenprojektionen | Interaktives Projektionslabor |
+| [04](https://yfeng-hsm.github.io/Karto_HS_Mainz/04_visual_analytics/mainz_green_equity_explorer.html) | Räumliche Visual Analytics · Mainz | Web-Explorer und Colab-Übung |
 | [05](05_3d_geovisualization/) | 3D-Geovisualisierung | Ordner vorbereitet |
 
 ## Übung 01: fünf Fälle im Browser
@@ -35,7 +36,7 @@ Code: [MIT](LICENSE). Daten separat: © OpenStreetMap contributors (ODbL) und ©
 
 ## Entwicklung
 
-GitHub Pages veröffentlicht den Branch `main` ab Repository-Wurzel. Die Website von Übung 01 liegt in `01_visual_variables_color/`.
+GitHub Pages veröffentlicht den Branch `main` ab Repository-Wurzel. `index.html` dient als gemeinsamer Einstieg in alle verfügbaren Übungen.
 
 - Seiten erzeugen: `python tools/build_web_pages.py`
 - Lokal ansehen: `python -m http.server 8000`
