@@ -3,6 +3,8 @@
 [![Übung in Colab öffnen](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yfeng-hsm/Karto_HS_Mainz/blob/main/04_visual_analytics/exercise_04_visual_analytics_mainz.ipynb)
 [![Lösung in Colab öffnen](https://img.shields.io/badge/Colab-vollständige%20Lösung-F9AB00?logo=googlecolab)](https://colab.research.google.com/github/yfeng-hsm/Karto_HS_Mainz/blob/main/04_visual_analytics/exercise_04_visual_analytics_mainz_solution.ipynb)
 
+**[Green Equity Explorer als HTML-Webseite öffnen](https://yfeng-hsm.github.io/Karto_HS_Mainz/04_visual_analytics/mainz_green_equity_explorer.html)**
+
 ## Lernziel
 
 In dieser 90-minütigen Übung implementieren Studierende eine kleine Visual-Analytics-Anwendung zur Grünraumgerechtigkeit in Mainz. Karte, Scatterplot, Ranking und Detailansicht sind verknüpft. Ein Wechsel des Radius wählt eine **vorher in Python berechnete** Ergebnistabelle aus.
