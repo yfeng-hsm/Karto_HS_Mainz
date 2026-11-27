@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>__APP_TITLE__</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>__APP_CSS__</style>
+</head>
+<body>
+  <div id="map"></div>
+  <aside id="panel">
+    <h1 id="title"></h1>
+    <div class="controls">
+      <label>Was soll die Karte zeigen?<select id="metric"></select></label>
+      <label>Analyseradius: <b id="radius-value"></b> m<input id="radius" type="range"></label>
+    </div>
+    <div id="status" aria-live="polite"></div>
+    <div id="details"></div>
+    <h2>Bevölkerungsdruck und Grünversorgung</h2>
+    <svg id="scatter" viewBox="0 0 430 245" role="img" aria-label="Verknüpftes Streudiagramm"></svg>
+    <div class="note">Gestrichelte Linien: Median · Rot: ausgewählte Nachbarschaft</div>
+    <h2 id="ranking-title">Rangliste</h2>
+    <div id="ranking"></div>
+  </aside>
+  <div id="legend"></div>
+  <script type="application/json" id="config">__CONFIG_JSON__</script>
+  <script type="application/json" id="geometry">__GEOMETRY_JSON__</script>
+  <script type="application/json" id="analysis">__ANALYSIS_JSON__</script>
+  <script>__APP_JS__</script>
+</body>
+</html>

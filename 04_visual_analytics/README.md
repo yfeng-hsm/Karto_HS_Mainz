@@ -1,61 +1,69 @@
-# Übung 04 · Green Equity Explorer für Mainz
+# 04 · Visual Analytics: Green Equity Explorer
 
-[![In Colab öffnen](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yfeng-hsm/Karto_HS_Mainz/blob/main/04_visual_analytics/exercise_04_visual_analytics_mainz.ipynb)
+[![Übung in Colab öffnen](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yfeng-hsm/Karto_HS_Mainz/blob/main/04_visual_analytics/exercise_04_visual_analytics_mainz.ipynb)
+[![Lösung in Colab öffnen](https://img.shields.io/badge/Colab-vollständige%20Lösung-F9AB00?logo=googlecolab)](https://colab.research.google.com/github/yfeng-hsm/Karto_HS_Mainz/blob/main/04_visual_analytics/exercise_04_visual_analytics_mainz_solution.ipynb)
 
-In dieser ca. 90-minütigen Colab-Übung implementieren Studierende ein kleines räumliches Visual-Analytics-Werkzeug zur explorativen Untersuchung von Bevölkerungsdruck und kartierter Grünflächenversorgung.
+## Lernziel
 
-## Verknüpfte Ansichten
+In dieser 90-minütigen Übung implementieren Studierende eine kleine Visual-Analytics-Anwendung zur Grünraumgerechtigkeit in Mainz. Karte, Scatterplot, Ranking und Detailansicht sind verknüpft. Ein Wechsel des Radius wählt eine **vorher in Python berechnete** Ergebnistabelle aus.
 
-- **Folium-Karte:** OSM-DE-Basemap, Mainzer Zensuszellen und ein dynamisches Legendensystem für alle vier Kartenindikatoren,
-- **Scatterplot:** Bevölkerungsdichte gegen Grünfläche pro Person,
-- **Top-10-Rangliste:** hoher Bevölkerungsdruck und geringe Grünversorgung,
-- **Was-wäre-wenn-Szenario:** 0–100 % der verbleibenden Nicht-Grünfläche im ausgewählten Gitter umwandeln.
+Die Auswahl polygonaler OSM-Grünflächen ist als vorbereiteter Schritt vollständig vorgegeben. Die Studierenden implementieren anschließend drei fachliche Methodenblöcke:
 
-Eine Auswahl in Karte, Scatterplot oder Rangliste aktualisiert alle Ansichten. Der Analyseradius kann zwischen 300 und 1.000 m verändert werden.
+1. Grünflächenanteil und Bevölkerungsdichte je 100-m-Zelle berechnen;
+2. Nachbarschaftsindikatoren für Radien von 300 bis 1.000 m aggregieren;
+3. vier Equity-Typen sowie Prioritätswert und Rang berechnen.
 
-## Von Studierenden zu ergänzende Methoden
+## Berechnete Variablen
 
-1. analytisch relevante OSM-Grünflächen auswählen,
-2. Daten nach EPSG:3035 transformieren,
-3. Grünflächen und Zensusgitter verschneiden,
-4. Grünflächenanteil und Bevölkerungsdichte berechnen,
-5. eine distanzbasierte Nachbarschaft bestimmen,
-6. Nachbarschaftsindikatoren räumlich aggregieren,
-7. einen transparenten Prioritätswert aus Perzentilen bilden.
+Je Zelle werden `cell_area_m2`, `green_area_m2`, `green_share_pct` und `population_density_km2` berechnet. Für jede Kombination aus `grid_id` und `radius_m` folgen `population_neighborhood`, `green_area_neighborhood_m2`, `neighborhood_area_m2`, `green_per_capita_m2` und der Grünanteil der gesamten Nachbarschaft. Alle Formeln und Variablennamen stehen direkt vor dem jeweiligen TODO im Notebook.
 
-Vor der Flächenberechnung werden überlappende OSM-Grünflächen vereinigt, damit keine Fläche doppelt gezählt wird. Das Szenario wandelt höchstens die im ausgewählten 100-m-Gitter verbleibende Nicht-Grünfläche um; Grünflächen können dadurch weder auf Zell- noch auf Nachbarschaftsebene die Gesamtfläche überschreiten.
+Die Equity-Typen vergleichen Dichte und Grünversorgung mit dem Median des jeweiligen Radius: A = hohe Dichte/wenig Grün, B = hohe Dichte/viel Grün, C = niedrige Dichte/wenig Grün, D = niedrige Dichte/viel Grün. Der Lehrindikator
 
-Die Folium-Oberfläche und die browserseitige Verknüpfung sind vorbereitet; es gibt keine Lückentexte zu Buttons oder kosmetischen Einstellungen.
+`priority_score = 50 × density_percentile + 50 × (1 − green_percentile)`
 
-## Dateien
+gewichtet hohen Bevölkerungsdruck und geringe Grünversorgung gleich stark. `priority_rank = 1` steht für die höchste Priorität.
 
-- [`exercise_04_visual_analytics_mainz.ipynb`](exercise_04_visual_analytics_mainz.ipynb): Studierendenfassung
-- `exercise_04_visual_analytics_mainz_solution.ipynb`: vollständige Lehrendenfassung
-- `mainz_green_equity_explorer.html`: direkt im Browser nutzbare vollständige Version
+Die Aufgaben sind im Notebook in den Blöcken `TODO 2` bis `TODO 4` markiert. Jede Funktion enthält ein ausführbares Codegerüst: Die Studierenden ergänzen die fachlich entscheidenden Methoden und die rechten Seiten der Berechnungen. Es sind bewusst keine Lücken für Button-Ereignisse oder HTML-Details.
 
-Die Notebooks verwenden die versionierten Daten aus [`01_visual_variables_color/data/`](../01_visual_variables_color/data/). Quellen und Grenzen stehen in [`README_ZENSUS.md`](../01_visual_variables_color/data/README_ZENSUS.md) und [`README_OSM.md`](../01_visual_variables_color/data/README_OSM.md).
+## Trennung von Analyse und Darstellung
 
-## Ablauf für 90 Minuten
+`green_equity_app/` ist ein wiederverwendbarer, möglichst kurzer HTML-Baukasten. Er berechnet **keine** Nachbarschaften, Klassen oder Scores. Er erwartet:
 
-| Zeit | Aktivität |
-|---:|---|
-| 0–10 min | Fragestellung und verknüpfte Ansichten verstehen |
-| 10–25 min | Grünflächen auswählen und Projektion begründen |
-| 25–45 min | Spatial Overlay und Zellindikatoren berechnen |
-| 45–60 min | Distanznachbarschaft und räumliche Aggregation |
-| 60–70 min | Perzentile und Prioritätswert berechnen |
-| 70–82 min | Explorer mit verschiedenen Radien und Szenarien nutzen |
-| 82–90 min | Ergebnisse, Maßstabssensitivität und Grenzen diskutieren |
+- ein GeoDataFrame mit `grid_id` und `geometry`;
+- eine vorberechnete Tabelle mit genau einer Zeile je `grid_id × radius_m`;
+- die Konfiguration der Kartenindikatoren und Diagramme.
 
-## Lokal ausführen
+Dadurch sehen Studierende keinen langen HTML-/JavaScript-Block und können trotzdem weitere berechnete Indikatoren als neue Kartenebene ergänzen.
+
+## Google Colab
+
+Den ersten Button oben öffnen und anschließend **Laufzeit → Alle ausführen** wählen. Das Notebook klont das Repository, installiert die Pakete und erzeugt nach Fertigstellung der Aufgaben:
+
+`mainz_green_equity_explorer.html`
+
+Die letzte Zelle lädt die eigenständige HTML-Datei herunter. Die Lösungsvariante lässt sich direkt vollständig ausführen.
+
+> Die Colab-Links verwenden den Stand des `main`-Branches auf GitHub. Neue Änderungen funktionieren dort erst nach Commit und Push.
+
+## Lokal in VS Code
 
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
-jupyter lab
+python -m pip install -r requirements.txt
+code .
 ```
 
-Die vollständige Lehrendenfassung kann von oben nach unten ausgeführt werden. Für Leaflet und die OSM-DE-Basemap ist beim Anzeigen eine Internetverbindung erforderlich.
+Dann `04_visual_analytics/exercise_04_visual_analytics_mainz.ipynb` öffnen, den Kernel `.venv` wählen und alle Zellen ausführen. Die HTML-Datei wird im Ordner `04_visual_analytics/` gespeichert und kann direkt im Browser geöffnet werden.
 
-## Interpretation
+## Erweiterung
 
-Der OSM-basierte Grünflächenindikator beschreibt weder Zugänglichkeit noch Qualität, Eigentum oder tatsächliche Nutzung. Der Prioritätswert ist eine transparente explorative Sortierung, kein Gerechtigkeitsurteil und keine planerische Empfehlung.
+Ein zusätzlicher Indikator wird zuerst in `analysis` berechnet und danach registriert:
+
+```python
+explorer.add_indicator(
+    "my_indicator", "Mein Indikator", "Einheit", "YlOrRd"
+)
+```
+
+So bleibt die fachliche Berechnung sichtbar im Notebook, während der Darstellungsrahmen wiederverwendbar bleibt.
