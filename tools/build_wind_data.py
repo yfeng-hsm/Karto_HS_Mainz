@@ -6,7 +6,7 @@ from pathlib import Path
 import argparse,csv,io,json,math,urllib.request,zipfile,concurrent.futures
 import shapefile
 p=argparse.ArgumentParser();p.add_argument('--cache',default='/tmp/karto_wind');p.add_argument('--timestamp',default='2026102812');args=p.parse_args()
-cache=Path(args.cache);cache.mkdir(exist_ok=True,parents=True);out=Path(__file__).resolve().parents[1]/'docs/data';out.mkdir(exist_ok=True,parents=True)
+cache=Path(args.cache);cache.mkdir(exist_ok=True,parents=True);out=Path(__file__).resolve().parents[1]/'01_visual_variables_color/data';out.mkdir(exist_ok=True,parents=True)
 base='https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/recent/'
 stations=json.loads((out/'wind_stations.json').read_text())
 observations=[]

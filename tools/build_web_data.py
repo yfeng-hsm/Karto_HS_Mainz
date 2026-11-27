@@ -43,5 +43,5 @@ obj={'version':1,'drawing_crs':'EPSG:25832','locator_crs':'EPSG:3035',
      'population':[{'geometry':geom(r.geometry),'value':int(r.population),'id':r.grid_id} for _,r in pop.iterrows()],
      'labels':labels,'germany':geom(germany.geometry.iloc[0]),'mainz':rounded(point)}
 # GeometryCollection must be handled recursively by the geometry converter above.
-p=ROOT/'docs/data/mainz.json';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':')))
+p=ROOT/'01_visual_variables_color/data/mainz.json';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':')))
 print('Web data:',p.stat().st_size,'bytes;',len(poi),'POI;',len(pop),'population cells')

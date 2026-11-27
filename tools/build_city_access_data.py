@@ -7,7 +7,7 @@ import argparse,json,csv,io
 import openpyxl
 from shapely.geometry import shape,Point
 from pyproj import Transformer
-p=argparse.ArgumentParser();p.add_argument('--gv',required=True);p.add_argument('--osm',required=True);a=p.parse_args();root=Path(__file__).resolve().parents[1];out=root/'docs/data'
+p=argparse.ArgumentParser();p.add_argument('--gv',required=True);p.add_argument('--osm',required=True);a=p.parse_args();root=Path(__file__).resolve().parents[1];out=root/'01_visual_variables_color/data'
 source='https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GVAuszugQ/AuszugGV1QAktuell.xlsx?__blob=publicationFile'
 want=['Mainz','Wiesbaden','Frankfurt am Main','Offenbach am Main','Darmstadt','Worms','Mannheim','Heidelberg','Koblenz','Trier','Bad Kreuznach','Bingen am Rhein','Ingelheim am Rhein','Rüsselsheim am Main','Hanau','Aschaffenburg','Ludwigshafen am Rhein','Neustadt an der Weinstraße','Speyer','Kaiserslautern']
 w=openpyxl.load_workbook(io.BytesIO(Path(a.gv).read_bytes()),read_only=True,data_only=True);cities=[]
