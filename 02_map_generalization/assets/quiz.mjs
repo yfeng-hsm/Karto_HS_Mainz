@@ -2,7 +2,7 @@ const OPERATORS = {
   selection: {label:'Selection', definition:'Unwichtige oder zu kleine Objekte werden entfernt.', evidence:'Im Gebäudebestand links oben bleiben nur die vier größeren Objekte erhalten.'},
   simplification: {label:'Simplification', definition:'Stützpunkte und geometrische Details werden reduziert.', evidence:'Die stark gegliederte Küstenlinie unten rechts besitzt deutlich weniger Details.'},
   smoothing: {label:'Smoothing', definition:'Unruhige Linienverläufe werden geglättet.', evidence:'Die eckige graue Route im unteren Kartenbereich verläuft als weiche Kurve.'},
-  aggregation: {label:'Aggregation', definition:'Benachbarte gleichartige Objekte werden zusammengefasst.', evidence:'Die acht Gebäude unten rechts wurden zu einem Block vereinigt.'},
+  aggregation: {label:'Aggregation', definition:'Benachbarte gleichartige Objekte werden zusammengefasst.', evidence:'Die acht Gebäude unten rechts und die sechs Gebäude an der Straße wurden jeweils zu einem Block vereinigt.'},
   collapse: {label:'Collapse', definition:'Eine Fläche wird als Linie oder Punkt dargestellt.', evidence:'Der breite Fluss links wurde zu einer Mittellinie reduziert.'},
   exaggeration: {label:'Exaggeration', definition:'Wichtige, sonst zu kleine Objekte werden vergrößert.', evidence:'Das markante orangefarbene Gebäude oben wurde deutlich vergrößert.'},
   displacement: {label:'Displacement', definition:'Objekte werden zur Auflösung grafischer Konflikte verschoben.', evidence:'Die Gebäudegruppe in der Kartenmitte wurde von der Straße weg verschoben.'},
@@ -34,8 +34,8 @@ function add(svg,name,attrs,text){const n=el(name,attrs,text);svg.append(n);retu
 const orange='#ef7418',blue='#086bc1',gray='#717980',green='#9aaa00',paper='#e8e6dd';
 const fixedBuildings=[[44,32,24,17],[105,31,22,58],[500,32,58,18],[588,58,20,19],[476,116,41,36],[172,354,48,18],[323,350,18,16],[365,377,18,17],[616,354,13,12]];
 const selectionBuildings=[[46,82,24,18],[78,84,8,8],[47,108,20,22],[78,112,9,7],[47,141,30,14],[84,143,8,7],[100,98,22,16],[112,130,7,7]];
-const displacedOriginal=[[203,192],[222,192],[241,192],[213,211],[232,211],[251,211]];
-const displacedGeneral=[[196,168],[220,168],[244,168],[196,191],[220,191],[244,191]];
+const displacedOriginal=[[204,172,16,16],[224,172,16,16],[244,172,16,16],[204,194,16,16],[224,194,16,16],[244,194,16,16]];
+const displacedGeneral=[[204,157,16,16],[224,157,16,16],[244,157,16,16],[204,177,16,16],[224,177,16,16],[244,177,16,16]];
 const greenLeft=[[12,188],[31,206],[16,230],[37,247],[20,268],[49,286],[14,309],[35,326],[59,312],[70,277],[64,237],[47,217]];
 const greenRight=[[586,124],[611,114],[630,132],[586,151],[612,145],[632,163],[580,178],[606,175],[629,193],[586,207],[611,216],[631,230]];
 
@@ -81,8 +81,11 @@ function drawBase(svg,active=[],generalized=false){
   if(has('aggregation')) add(svg,'rect',{x:520,y:267,width:83,height:45,fill:orange,rx:3});
   else rects(svg,Array.from({length:8},(_,i)=>[520+(i%4)*22,267+Math.floor(i/4)*23,17,17]));
 
-  // Displacement: buildings are moved away from the road while remaining a group.
-  rects(svg,has('displacement')?displacedGeneral:displacedOriginal);
+  // Displacement moves the group; aggregation can subsequently merge it.
+  if(has('aggregation')){
+    const merged=has('displacement')?[204,157,56,36]:[204,172,56,38];
+    add(svg,'rect',{x:merged[0],y:merged[1],width:merged[2],height:merged[3],fill:orange,rx:2});
+  }else rects(svg,has('displacement')?displacedGeneral:displacedOriginal);
 
   const landmark=has('exaggeration')?[270,16,60,27]:[279,21,42,18];
   add(svg,'path',{d:`M${landmark[0]} ${landmark[1]+landmark[3]}V${landmark[1]}H${landmark[0]+landmark[2]-14}L${landmark[0]+landmark[2]} ${landmark[1]+12}V${landmark[1]+landmark[3]}Z`,fill:orange});
