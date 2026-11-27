@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Generalisierungsoperatoren erkennen</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/quiz.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a class="brand" href="../README.md">Kartographie<span>Lab</span></a>
+      <div class="navlinks">
+        <a href="index.html" aria-current="page">1 · Operatoren erkennen</a>
+        <span>2 · Konflikte</span><span>3 · Maßstab</span><span>4 · Workflow</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Übung 02 · Kartengeneralisierung</p>
+        <h1 id="page-title">Welche Operatoren wurden angewendet?</h1>
+        <p id="page-intro">Vergleichen Sie Ausgangskarte und generalisierte Karte. Pro Beispiel wurden zufällig zwei bis vier Operatoren kombiniert.</p>
+      </div>
+      <div class="round" aria-live="polite">
+        <span id="round-label">Beispiel 1</span>
+        <strong id="score-label">0 beim ersten Versuch</strong>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Kartenvergleich">
+      <article class="map-card original">
+        <header><strong>Ausgangskarte</strong><span>größerer Maßstab · mehr Detail</span></header>
+        <svg id="before-map" viewBox="0 0 640 430" role="img" aria-label="Ausgangskarte vor der Generalisierung"></svg>
+      </article>
+      <article class="map-card generalized">
+        <header><strong>Generalisierte Karte</strong><span>kleinerer Maßstab · reduzierte Darstellung</span></header>
+        <svg id="after-map" viewBox="0 0 640 430" role="img" aria-label="Karte nach der Generalisierung"></svg>
+      </article>
+    </section>
+
+    <section class="answer-panel" aria-labelledby="question">
+      <div class="mode-switch" aria-label="Arbeitsmodus">
+        <button type="button" data-mode="quiz" aria-pressed="true">Quizmodus</button>
+        <button type="button" data-mode="explore" aria-pressed="false">Freies Erkunden</button>
+      </div>
+      <div class="answer-heading">
+        <div>
+          <h2 id="question">Wählen Sie alle angewendeten Operatoren.</h2>
+          <p>Mehrfachauswahl · mindestens zwei Antworten</p>
+        </div>
+        <span class="mix-badge" id="mix-badge">2–4 Operatoren</span>
+      </div>
+      <form id="operator-form">
+        <div class="operator-grid" id="operator-grid"></div>
+        <div class="answer-actions">
+          <button class="btn primary" id="check-answer" type="submit">Antwort prüfen</button>
+          <button class="btn" id="new-example" type="button">Neues Beispiel</button>
+          <button class="btn" id="select-all" type="button" hidden>Alle auswählen</button>
+          <button class="text-btn" id="clear-selection" type="button">Auswahl löschen</button>
+        </div>
+      </form>
+      <div id="feedback" class="feedback" aria-live="polite" hidden></div>
+    </section>
+
+    <details class="reference">
+      <summary>Operatoren kurz nachschlagen</summary>
+      <div id="reference-grid" class="reference-grid"></div>
+    </details>
+  </main>
+
+  <footer>
+    <p>Hochschule Mainz · Digitale Kartographie · Prof. Dr.-Ing. Yu Feng</p>
+    <p>Eigenständige Lehranwendung mit synthetischen Geometrien. Operatorbegriffe nach der kartographischen Fachliteratur.</p>
+  </footer>
+</body>
+</html>
