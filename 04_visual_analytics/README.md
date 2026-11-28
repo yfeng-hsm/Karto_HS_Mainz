@@ -19,6 +19,8 @@ Die Auswahl polygonaler OSM-Grünflächen ist als vorbereiteter Schritt vollstä
 
 Je Zelle werden `cell_area_m2`, `green_area_m2`, `green_share_pct` und `population_density_km2` berechnet. Für jede Kombination aus `grid_id` und `radius_m` folgen `population_neighborhood`, `green_area_neighborhood_m2`, `neighborhood_area_m2`, `green_per_capita_m2` und der Grünanteil der gesamten Nachbarschaft. Alle Formeln und Variablennamen stehen direkt vor dem jeweiligen TODO im Notebook.
 
+Flächen, Puffer und räumliche Nachbarschaften werden durchgehend in `EPSG:3035` (ETRS89 / LAEA Europe), dem flächentreuen metrischen Bezugssystem des Zensusrasters, berechnet. Nur für die Darstellung im Web wird die Geometrie anschließend nach `EPSG:4326` transformiert.
+
 Die Equity-Typen vergleichen Dichte und Grünversorgung mit dem Median des jeweiligen Radius: A = hohe Dichte/wenig Grün, B = hohe Dichte/viel Grün, C = niedrige Dichte/wenig Grün, D = niedrige Dichte/viel Grün. Der Lehrindikator
 
 `priority_score = 50 × density_percentile + 50 × (1 − green_percentile)`
